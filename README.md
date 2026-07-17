@@ -1,1 +1,51 @@
 # Comparative Analysis of Full Fine-Tuning, LoRA, and QLoRA
+
+## Overview
+
+This study investigates parameter-efficient fine-tuning (PEFT) methods for Large Language models (LLMs), with a focus on comparing:
+
+- Full fine-tuning
+- LoRA (Low Rank Adaptation of Large Language Models)
+- QLoRA (Quantized Low-Rank Adaptation)
+
+## Background
+
+### Evolution of Parameter-Efficient Fine-Tuning
+
+As Large Language models grew by several orders of magnitude, from millions to billions of parameters, full fine-tuning became computationally expensive. Memory consumption proves to be especially challenging for LLMs, due to the overhead caused by storing model parameters, gradients, optimizer states, and activations (E.g. GPT-3 175B requiring ~1.2 TB VRAM for fine-tuning as reported in the <a link="https://arxiv.org/pdf/2106.09685">LoRA paper<a/>). 
+
+Early Parameter Efficient Fine-Tuning (PEFT) methods attempted to reduce the computational and memory requirements while maintaining competitive performance, including:
+
+- Adapters
+- Prefix Tuning
+- Prompt Tuning
+
+LoRA later introduced low-rank weight adaptation, becoming one of the most widely adopted PEFT methods due to its strong balance between efficiency and performance.
+
+QLoRA further extended LoRA by converting the pretrained weights stored in 16 bit full precision (FP-16) to 4-bit NormalFloat (NF4) precision. This allowed much larger models to be fine-tuned using significantly less GPU memory.
+
+---
+
+## Experimental Evaluation
+
+Methods compared experimentally
+
+- Full Fine-Tuning
+- LoRA
+- QLoRA
+
+## Metrics
+
+- Training time
+- GPU Memory utilization
+- Model Performance
+
+## Discussion and Potential Extensions
+
+Although this project experimentally evaluates Full Fine-Tuning, LoRA, and QLoRA, the broader PEFT landscape continues to grow. Potential extensions include:
+
+- AdaLoRA
+- DoRA
+- IA<sup>3</sup>
+
+
