@@ -20,9 +20,11 @@ Early Parameter Efficient Fine-Tuning (PEFT) methods attempted to reduce the com
 - Prefix Tuning
 - Prompt Tuning
 
+While these approaches substantially reduced the number of trainable parameters, they introduced different trade-offs in terms of architecture changes, inference overhead, or adaptation capacity. LoRA addressed many of these limitations by representing weight updates using low-rank matrices.
+
 LoRA later introduced low-rank weight adaptation, becoming one of the most widely adopted PEFT methods due to its strong balance between efficiency and performance.
 
-QLoRA further extended LoRA by converting the pretrained weights stored in 16 bit full precision (FP-16) to 4-bit NormalFloat (NF4) precision. This allowed much larger models to be fine-tuned using significantly less GPU memory.
+QLoRA further extended LoRA by quantizing the frozen pretrained weights from 16 bit full precision (FP-16) to 4-bit NormalFloat (NF4) precision, while training only the low-rank adapter matrices.
 
 ---
 
@@ -36,8 +38,8 @@ Methods compared experimentally
 
 ## Metrics
 
-- Training time
-- GPU Memory utilization
+- Training Time
+- GPU Memory Utilization
 - Model Performance
 
 ## Discussion and Potential Extensions
