@@ -42,6 +42,19 @@ Methods compared experimentally
 - GPU Memory Utilization
 - Model Performance
 
+---
+
+## Model Performance Evaluation — RAG-Based Framework
+
+Measuring model performance presented an additional challenge beyond simply comparing generated text. While lexical similarity metrics can compare wording, they aren't necessarily able to capture conceptual correctness, particularly for deep learning questions. At the same time, manual evaluation introduces human bias, while relying solely on an LLLM evaluator introduces systemic biases arising from the evaluator itself.
+
+To address this, I developed a hybrid evaluation framework. A Retrieval-Augmented Generation (RAG) evaluator is constructed using the course materials as its primary knowledge base. For each generated response, the evaluator retrieves relevant course content before classifying the response as Correct, Partially Correct, or Incorrect, accompanied by an explanation. Responses classified as partially correct are then manually reviewed to determine the final judgement. This combines the consistency of an automated evaluator with human oversight for borderline cases while reducing reliance on either approach alone.
+
+---
+
+I also like that this connects directly to your project. Up to now, the README talks about **training** (Full FT, LoRA, QLoRA) and the planned metrics.  This section naturally explains **how those metrics are obtained**, which is an important part of the experimental methodology rather than just an implementation detail.
+
+
 ## Discussion and Potential Extensions
 
 Although this project experimentally evaluates Full Fine-Tuning, LoRA, and QLoRA, the broader PEFT landscape continues to grow. Potential extensions include:
