@@ -1,5 +1,4 @@
 # Comparative Analysis of Full Fine-Tuning, LoRA, and QLoRA
----
 
 ## Overview
 
@@ -13,7 +12,7 @@ This study investigates parameter-efficient fine-tuning (PEFT) methods for Large
 
 ### Evolution of Parameter-Efficient Fine-Tuning
 
-As Large Language models grew by several orders of magnitude, from millions to billions of parameters, full fine-tuning became computationally expensive. Memory consumption proves to be especially challenging for LLMs, due to the overhead caused by storing model parameters, gradients, optimizer states, and activations (E.g. GPT-3 175B requiring ~1.2 TB VRAM for fine-tuning as reported in the <a link="https://arxiv.org/pdf/2106.09685">LoRA paper<a/>). 
+As Large Language models grew by several orders of magnitude, from millions to billions of parameters, full fine-tuning became computationally expensive. Memory consumption proves to be especially challenging for LLMs, due to the overhead caused by storing model parameters, gradients, optimizer states, and activations (E.g. GPT-3 175B requiring ~1.2 TB VRAM for fine-tuning as reported in the [LoRA paper](https://arxiv.org/pdf/2106.09685)). 
 
 Early Parameter Efficient Fine-Tuning (PEFT) methods attempted to reduce the computational and memory requirements while maintaining competitive performance, including:
 
@@ -31,20 +30,22 @@ QLoRA further extended LoRA by quantizing the frozen pretrained weights from 16 
 
 ## Experimental Evaluation
 
+### Compared Methods
+
 Methods compared experimentally
 
 - Full Fine-Tuning
 - LoRA
 - QLoRA
 
-## Metrics
+### Evaluation Metrics
 
 - Training Time
 - GPU Memory Utilization
 - Model Performance
 
 
-## Model Performance Evaluation — RAG-Based Framework
+### Model Performance Evaluation — RAG-Based Framework
 
 Measuring model performance presented an additional challenge beyond simply comparing generated text. While lexical similarity metrics can compare wording, they aren't necessarily able to capture conceptual correctness, particularly for deep learning questions. At the same time, manual evaluation introduces human bias, while relying solely on an LLLM evaluator introduces systemic biases arising from the evaluator itself.
 
