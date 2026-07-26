@@ -1,5 +1,7 @@
 # Comparative Analysis of Full Fine-Tuning, LoRA, and QLoRA
 
+---
+
 ## Overview
 
 This study investigates parameter-efficient fine-tuning (PEFT) methods for Large Language models (LLMs), with a focus on comparing:
