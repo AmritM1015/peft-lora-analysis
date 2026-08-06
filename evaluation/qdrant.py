@@ -101,29 +101,39 @@ class QdrantVectorStore:
             self,
             query_embedding: list[float],
             k: int = 5,
-    ) -> list[dict[str,Any]]:
+            document_id: str | None = None,
+    ) -> list[dict[str, Any]]:
+
+        query_filter = None
+
+        if document_id is not None:
+            query_filter = models.Filter(
+                must=[
+                    models.FieldCondition(
+                        key="document_id",
+                        match=models.MatchValue(
+                            value=document_id
+                        ),
+                    )
+                ]
+            )
+
         response = self.client.query_points(
-            collection_name = self.collection_name,
-            query = query_embedding,
-            limit = k,
+            collection_name=self.collection_name,
+            query=query_embedding,
+            query_filter=query_filter,
+            limit=k,
             with_payload=True,
         )
 
         return [
             {
-                "id":point.id,
+                "id": point.id,
                 "score": float(point.score),
-                **(point.payload or {})
+                **(point.payload or {}),
             }
             for point in response.points
         ]
-    def count(self) -> int:
-        result = self.client.count(
-            collection_name = self.collection_name,
-            exact = True,
-        )
-
-        return result.count
 
             
             
