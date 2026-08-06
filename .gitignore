@@ -1,4 +1,5 @@
 /.venv
-**/data
+evaluation/ingestion/data/
+training/data/
 *.env
 **/__pycache__
