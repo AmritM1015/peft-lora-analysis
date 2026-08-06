@@ -44,8 +44,12 @@ class LLMClient:
         response = requests.post(
             self.chat_url,
             json=payload,
-            timeout=120,
+            timeout=300,
         )
-        response.raise_for_status()
+        if not response.ok:
+            raise RuntimeError(
+                f"LM Studio request failed with status "
+                f"{response.status_code}: {response.text}"
+            )
 
         return response.json()["choices"][0]["message"]["content"]

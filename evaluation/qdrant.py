@@ -97,6 +97,40 @@ class QdrantVectorStore:
                 wait=True
             )
 
+    def get_document_chunks(self,document_id:str) -> list[dict[str,Any]]:
+        records = []
+        offset = None
+
+        while True:
+            points,offset = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=models.Filter(
+                    must=[
+                        models.FieldCondition(
+                            key="document_id",
+                            match=models.MatchValue(
+                                value=document_id
+                            )
+                        )
+                    ]
+                ),
+                limit=100,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            records.extend(
+                {
+                    "id" : point.id,
+                    **(point.payload or {}),
+                }
+                for point in points
+            )
+            if offset is None:
+                break
+        return sorted(records,key=lambda item: item.get("chunk_index",0),)
+        
+
     def search(
             self,
             query_embedding: list[float],
