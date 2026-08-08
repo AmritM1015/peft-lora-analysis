@@ -3,3 +3,5 @@ evaluation/ingestion/data/
 training/data/
 *.env
 **/__pycache__
+**/checkpoint*
+training/outputs/*/final
