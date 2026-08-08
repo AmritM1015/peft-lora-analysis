@@ -4,4 +4,4 @@ training/data/
 *.env
 **/__pycache__
 **/checkpoint*
-training/outputs/*/final
+training/outputs/**/final
