@@ -44,7 +44,7 @@ class LLMClient:
         response = requests.post(
             self.chat_url,
             json=payload,
-            timeout=300,
+            timeout=900,
         )
         if not response.ok:
             raise RuntimeError(
