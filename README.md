@@ -30,17 +30,18 @@ QLoRA further extended LoRA by quantizing the frozen pretrained weights from 16 
 
 ## Repository Structure
 
+```text
 DS677_PROJECT/
 ├── evaluation/
-│   ├── ingestion/          # Textbook ingestion, embeddings, and vector store
-│   ├── llm_client.py       # Local LLM interface
-│   ├── qdrant.py           # Vector database interface
-│   ├── retrieval.py        # RAG retrieval pipeline
+│   ├── ingestion/              # Textbook ingestion, embeddings, and vector store
+│   ├── llm_client.py           # Local LLM interface
+│   ├── qdrant.py               # Vector database interface
+│   ├── retrieval.py            # RAG retrieval pipeline
 │   ├── generate_qa_dataset.ipynb
 │   └── evaluate_test.ipynb
 │
 ├── training/
-│   ├── outputs/            # Saved model checkpoints and training logs
+│   ├── outputs/                # Saved model checkpoints and training logs
 │   │   ├── param_0.5B/
 │   │   └── param_1.5B/
 │   ├── training_experiments.ipynb
@@ -49,6 +50,7 @@ DS677_PROJECT/
 ├── README.md
 ├── requirements.txt
 └── .gitignore
+```
 
 ---
 
