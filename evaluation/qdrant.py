@@ -96,6 +96,12 @@ class QdrantVectorStore:
                 points=points,
                 wait=True
             )
+    def count(self) -> int:
+        result = self.client.count(
+            collection_name=self.collection_name,
+            exact=True,
+        )
+        return result.count
 
     def get_document_chunks(self,document_id:str) -> list[dict[str,Any]]:
         records = []

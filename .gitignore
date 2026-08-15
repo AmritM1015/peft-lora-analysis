@@ -5,3 +5,4 @@ training/data/
 **/__pycache__
 **/checkpoint*
 training/outputs/**/final
+training/outputs_v2/**/final

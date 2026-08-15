@@ -1,0 +1,380 @@
+[
+    {
+        "question": "What would be the consequence of initializing all weights to zero in a linear regression model?",
+        "answer": " Initializing all weights to zero would result in a model that always predicts the same value, regardless of the input data. This is because the output of the model would be a constant (the bias term) plus zero times any input feature, which would always equal the bias term.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why is it advantageous to use an average loss function when computing gradients for stochastic gradient descent?",
+        "answer": " Using an average loss function in stochastic gradient descent (SGD) is advantageous because it allows us to compute gradients that are unbiased estimates of the true gradient. This means that even though we are working with a random subset of data at each iteration, the gradient we compute will still accurately reflect the overall trend of the loss function. This is crucial for ensuring that our optimization process converges to the minimum of the loss function.",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Why might it not always be possible to recover the exact true parameters for a linear regression model?",
+        "answer": " It is not always possible to recover the exact true parameters because the model's predictions are based on the least squares solution, which minimizes the sum of squared residuals. This solution is unique only if the design matrix (X) has full rank, meaning no linearly dependent columns. If there are linearly dependent columns, the solution is not unique, and the true parameters may not be recoverable exactly.",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Why is Fashion-MNIST considered a more suitable dataset for evaluating modern deep learning models compared to MNIST?",
+        "answer": " Fashion-MNIST is considered more suitable because it contains a larger number of classes (10) and a wider variety of images, making it more challenging than MNIST. This increased complexity helps assess how well models can generalize beyond the original training data.",
+        "accuracy": 0,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the primary purpose of having separate test datasets in machine learning?",
+        "answer": " The primary purpose of having separate test datasets is to evaluate the performance of a model on unseen data. This allows us to assess how well the model generalizes to new, previously unseen examples. By using a separate test set, we can ensure that our evaluation is unbiased and not influenced by the training process.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does the structure of Fashion-MNIST differ from typical modern image datasets?",
+        "answer": " Fashion-MNIST consists of grayscale images with a resolution of 28x28 pixels, whereas modern image datasets often use color images with higher resolutions like 224x224 pixels. Additionally, Fashion-MNIST contains only 10 classes, while modern datasets may have many more.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the purpose of including accuracy as a performance measure for classifiers, even though it may not be directly optimized during training?",
+        "answer": " Accuracy is used to evaluate how well a classifier performs on unseen data. It provides an intuitive way to understand the effectiveness of a model without requiring additional metrics like precision or recall. While it might not be optimized during training, it helps assess the overall quality of the model's predictions.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does the quick estimate \\(L_\\text{v}^\\text{q}\\) relate to the full validation loss \\(L_\\text{v}\\)?",
+        "answer": " The quick estimate \\(L_\\text{v}^\\text{q}\\) is an approximation of the full validation loss \\(L_\\text{v}\\) that is computed using only a subset of the validation data. This subset is typically a random sample of the full validation set, and it allows for faster computation of the loss without needing to load the entire dataset into memory.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Given a multiclass classification loss function \\(l(y,y')\\) that penalizes predicting class \\(y'\\) when the true class is \\(y\\), and a probability distribution \\(p(y \\mid x)\\), how should one formulate an optimal selection rule for choosing \\(y'\\)?",
+        "answer": " The optimal selection rule is to choose \\(y'\\) that minimizes the expected loss under the given distribution \\(p(y \\mid x)\\). This means selecting the class \\(y'\\) that minimizes the average cost of predicting it, given the true class \\(y\\).",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does the relationship between fitting training data and achieving generalization differ for deep neural networks compared to classical linear models?",
+        "answer": " In deep neural networks, fitting the training data well (minimizing loss) does not necessarily guarantee good performance on unseen data. This is because deep networks can overfit, meaning they learn the training data too closely, potentially capturing noise or irrelevant patterns. Generalization requires not only minimizing loss but also ensuring that the model's learned features are robust and applicable to new, unseen data. Classical linear models, on the other hand, often achieve good generalization by using simple assumptions about the underlying data distribution, which can be more straightforward to validate and understand.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What characteristic makes neural networks behave more like nonparametric models despite having many parameters?",
+        "answer": " Neural networks can approximate complex functions by combining many simple functions (neurons) in various ways. This flexibility allows them to capture intricate patterns and relationships within data, making them behave more like nonparametric models.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why might early stopping be an effective technique for preventing overfitting in deep neural networks?",
+        "answer": " Early stopping helps prevent overfitting by monitoring the performance of the model on a validation set. It stops training when the model's performance on this set starts to degrade, effectively halting learning before it becomes too specialized to the training data. This prevents the model from memorizing noise in the training data, which can lead to poor generalization.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "Even if there's no deployment to a different device, what are the practical benefits of periodically saving model parameters during training?",
+        "answer": " Periodically saving model parameters allows for easy access to the trained model's state at any point during training. This is useful for debugging, testing, or even continuing training from a previous checkpoint if needed. It also enables saving the model for later use without retraining from scratch.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "When loading saved model parameters into a new network instance, what must be done separately from the parameter loading?",
+        "answer": " The weights and biases must be initialized with random values before loading the saved parameters. This ensures that the network has a consistent starting point for training.",
+        "accuracy": 0,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the process for reusing specific layers (e.g., first two) from an existing network as part of a new network with different overall architecture?",
+        "answer": " To reuse specific layers from an existing network, you would first extract the weights and biases of those layers. Then, you would initialize the new network with these weights and biases, ensuring that the new network's architecture matches the remaining layers. This involves setting up the new network's layers to have the same number of inputs and outputs as the original network's corresponding layers, and configuring the new network to use the extracted weights and biases for those layers.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What advantage does combining manual design intuition with NAS-based distribution optimization offer for designing CNN architectures?",
+        "answer": " Combining manual design intuition with NAS-based distribution optimization allows for the creation of CNN architectures that are both efficient and effective. While manual design can lead to architectures that are highly optimized for specific tasks, it often requires trial and error and may not scale well to complex problems. NAS-based methods, on the other hand, can automatically discover architectures that are well-suited for a given task without requiring extensive manual effort. By leveraging both approaches, one can create architectures that are both intuitive and optimized, leading to better performance and scalability.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does the AnyNet framework handle the large number of possible configurations when designing CNNs?",
+        "answer": " The AnyNet framework addresses the challenge of exploring a vast number of possible configurations by using a combination of pre-defined layers and a search algorithm. It starts with a set of predefined layers and then applies a search algorithm to find the best configuration for a given task. This approach allows it to efficiently explore the space of possible architectures without requiring manual tuning or exhaustive search.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the role of multi-fidelity optimization within the AnyNet design process?",
+        "answer": " Multi-fidelity optimization is used to iteratively refine the network architecture by evaluating its performance on different levels of complexity (e.g., small, medium, large). This allows the model to adapt its structure based on the trade-offs between accuracy and computational efficiency, ensuring that it can be deployed effectively across various devices with varying capabilities.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "In what types of sequence learning tasks would it be appropriate or beneficial to condition predictions on both leftward and rightward context?",
+        "answer": " It is beneficial to condition predictions on both leftward and rightward context in tasks where understanding the immediate past and future is crucial. This includes natural language processing (NLP) tasks like sentiment analysis, where the current word's meaning can depend on its immediate neighbors, and machine translation, where the target word's meaning might be influenced by both its source word and the words around it.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How are forward and backward hidden states combined within a bidirectional RNN?",
+        "answer": " In a bidirectional RNN, the forward and backward hidden states are combined by concatenating them along the feature dimension. This means that for each time step, the forward hidden state (h) and the backward hidden state (h') are combined into a single vector (h_combined) where each element is a concatenation of the corresponding elements from h and h'. This combined vector is then used as the input to the next time step.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why are deep bidirectional RNNs expensive to train?",
+        "answer": " Deep bidirectional RNNs are expensive to train because they require a large number of parameters. Specifically, for an RNN with \\(L\\) layers, each layer has \\(2 \\times n\\) parameters (one for the forward and one for the backward direction), where \\(n\\) is the number of hidden units. This means that the total number of parameters scales linearly with the depth \\(L\\). For example, if \\(L = 10\\) and \\(n = 100\\), the total number of parameters would be \\(2000\\). This high parameter count makes training computationally intensive and can",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "In sequence-to-sequence learning for machine translation using an RNN encoder-decoder architecture, what is the role of masking during loss calculation?",
+        "answer": " Masking is used to ignore padding tokens when calculating the loss. This ensures that only actual translation words contribute to the loss, preventing the model from being penalized for incorrect predictions on padded tokens.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does teacher forcing work in the context of RNN decoder training for machine translation?",
+        "answer": " Teacher forcing is a technique where the decoder is trained to predict the next word based on the current input and the previous output. This means that during training, the decoder receives the correct target word as input, which it uses to generate its prediction. This approach helps the model learn to predict the correct sequence of words by aligning its internal state with the target sequence.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "In an RNN encoder-decoder model for machine translation, how does the decoder utilize information from the entire input sequence?",
+        "answer": " The decoder uses the hidden state \\( h_t \\) from the encoder to generate each output token. This hidden state is a summary of the entire input sequence, allowing the decoder to incorporate all information into its predictions.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why was the scaled dot product attention scoring function introduced despite being more computationally expensive to compute initially compared to distance-based kernels?",
+        "answer": " The scaled dot product attention scoring function was introduced because it provides a more accurate representation of similarity between query and key vectors. While it is computationally more expensive, it offers better performance in practice, especially when dealing with large datasets or high-dimensional feature spaces. This is because it directly computes the dot product between each query and key vector, which captures the inner product of their respective representations. This approach ensures that the attention mechanism can effectively weigh the importance of different features based on their semantic similarity, leading to improved model performance.",
+        "accuracy": 0,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What does additive attention address in terms of query-key dimensionalities?",
+        "answer": " Additive attention addresses the mismatch between the query and key dimensions by using a linear transformation (W) to project the query and key into the same dimensionality. This allows for a more flexible and generalizable attention mechanism.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the purpose of masked softmax operations in attention mechanisms?",
+        "answer": " Masked softmax operations are used to prevent the exponential growth of values in the softmax function, which can lead to numerical instability. By setting certain values to zero (e.g., padding or future positions), these operations ensure that only relevant information contributes to the final output. This helps maintain numerical stability and prevents gradients from exploding during backpropagation.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "When implementing deep learning models, why does computational performance become particularly important?",
+        "answer": " Deep learning models often involve large numbers of parameters and complex computations. This complexity can lead to significant computational overhead, especially when dealing with large datasets or high-dimensional feature spaces. Efficient implementation is crucial to ensure that these models can be trained and used effectively, even on modern hardware.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "What advantage does asynchronous computing offer for training deep learning models?",
+        "answer": " Asynchronous computing allows multiple workers to process different parts of the data simultaneously, which can significantly speed up the training process. This is particularly useful when dealing with large datasets or complex models where parallelism can be leveraged to reduce overall training time.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does automatic parallelism help with computational performance?",
+        "answer": " Automatic parallelism allows for efficient use of multiple processors or cores by automatically distributing tasks across them. This reduces the time required to complete computations, especially when dealing with large datasets or complex models.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "In multiscale object detection, why is it advantageous to generate anchor boxes at different scales for detecting objects of varying sizes?",
+        "answer": " Generating anchor boxes at different scales allows the model to effectively detect objects of various sizes. This is because anchor boxes are designed to cover the entire range of possible object sizes, ensuring that the model can accurately predict bounding boxes for objects regardless of their size. By using anchor boxes at multiple scales, the model can handle both small and large objects efficiently.",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "How does adjusting the feature map dimensions relate to controlling the overlap between anchor boxes at different scales?",
+        "answer": " Adjusting the feature map dimensions allows for different scales of anchor boxes to be placed within the same feature map. This is achieved by specifying the number of anchor boxes per feature map (e.g., 3 for small, 6 for medium, and 9 for large) and ensuring that these anchor boxes cover the entire feature map. By doing so, the model can effectively capture objects of various sizes without redundancy.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Explain how the hierarchical representation of images learned by deep neural networks enables multiscale object detection.",
+        "answer": " Deep neural networks learn hierarchical representations where each layer captures increasingly complex features. This allows them to detect objects at different scales by considering both local and global context. For example, a convolutional layer might detect edges or small features, while subsequent layers can combine these to recognize larger objects. This hierarchical structure enables the network to effectively detect objects at various scales, making it suitable for tasks like object detection.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does a basic transposed convolution operation differ in its effect on input dimensions compared to a regular convolution?",
+        "answer": " A basic transposed convolution operation reduces the spatial dimensions of the input by half, whereas a regular convolution increases them. This difference is due to the reverse operation of convolution: while convolution combines multiple feature maps into one, transposed convolution splits a single feature map into multiple.",
+        "accuracy": 0,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "What effect does applying padding in transposed convolution have on the output spatial dimensions?",
+        "answer": " Applying padding in transposed convolution increases the output spatial dimensions by the same amount as the padding applied to the input. This is because the padding is added to both sides of the input, effectively expanding the size of the output.",
+        "accuracy": 0,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Why is transposed convolution sometimes referred to as fractionally-strided convolution?",
+        "answer": " Transposed convolution is called fractionally-strided convolution because it performs operations that are mathematically equivalent to strided convolutions but with a different interpretation. In traditional strided convolution, the kernel moves across the input by a fixed stride, effectively reducing the spatial dimensions. Transposed convolution reverses this process, allowing the kernel to move backward through the output, effectively increasing the spatial dimensions. This reversal is why it's sometimes referred to as fractionally-strided, as it involves a fractional step in the dimensionality change.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why is sentiment analysis considered a text classification problem according to the provided context?",
+        "answer": " Sentiment analysis is considered a text classification problem because it involves categorizing text into predefined classes (e.g., positive, negative, neutral) based on the content of the text. This process is similar to how other classification tasks work, where the goal is to assign labels to input data.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What specific preprocessing step was mentioned to handle varying review lengths in the IMDb dataset?",
+        "answer": " The preprocessing step mentioned is truncating all reviews to a fixed length of 1000 tokens. This ensures that all reviews are of the same length, which is necessary for inputting into a model that expects fixed-size inputs.",
+        "accuracy": 0,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the stated purpose of filtering out words that appear less than five times in the training dataset?",
+        "answer": " The purpose is to reduce the vocabulary size by excluding words that do not contribute significantly to the model's performance, thereby simplifying the representation and potentially improving training efficiency.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "How does Q-Learning differ from Value Iteration in terms of the information required about the Markov decision process (MDP)?",
+        "answer": " Q-Learning requires only the transition probabilities and rewards, while Value Iteration needs the transition probabilities, rewards, and a discount factor.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What modification is made in the Q-Learning update equation when handling terminal states during trajectory updates?",
+        "answer": " When updating the Q-value for a terminal state, the update equation is modified to avoid division by zero. Instead of using the formula \\(Q(s, a) = (1-\\alpha)Q(s, a) + \\alpha r\\), where \\(r\\) is the reward, the modified version is \\(Q(s, a) = (1-\\alpha)Q(s, a) + \\alpha r\\) if the state is not terminal, and \\(Q(s, a) = (1-\\alpha)Q(s, a)\\) if the state is terminal. This ensures that the Q-value for a terminal state remains unchanged,",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What role does exploration play in Q-Learning, and how do typical implementations address the issue of potentially poor data collection by an initial policy?",
+        "answer": " Exploration is crucial for Q-Learning because it allows the agent to learn from a diverse set of experiences. Without exploration, the agent might get stuck in suboptimal states or actions due to insufficient data. Typical implementations address this by using a policy that is initially random or close to random, ensuring that the agent explores different actions and states before settling on a better policy. This helps in collecting more diverse data, which is essential for accurate learning.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does the high sparsity of the MovieLens dataset impact recommender system challenges?",
+        "answer": " The high sparsity of the MovieLens dataset means that many users have not interacted with all movies, leading to missing values in the user-item interaction matrix. This makes it challenging to estimate these missing interactions accurately, which is crucial for building effective recommendation systems.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Why is seq-aware splitting important when preparing the MovieLens dataset for training sequence-aware recommendation models?",
+        "answer": " Seq-aware splitting is important because it ensures that each user's sequence of ratings is preserved across different training and validation sets. This helps maintain the temporal order of ratings, which is crucial for understanding user behavior over time. By keeping the sequence intact, the model can learn patterns that depend on the order of interactions, such as how users' preferences evolve over time.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What distinguishes explicit and implicit feedback when loading data from the MovieLens dataset?",
+        "answer": " Explicit feedback involves direct ratings or ratings with a specified scale, while implicit feedback uses binary indicators (e.g., whether a user has watched a movie) without specifying a rating scale.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "Why are traditional matrix factorization models inadequate for personalized ranking tasks in recommender systems?",
+        "answer": " Traditional matrix factorization models, such as Singular Value Decomposition (SVD), are designed to predict user-item interactions based on latent factors learned from the entire dataset. They do not explicitly model the ranking order of items for a single user, which is crucial for personalized ranking tasks. Instead, they focus on predicting the average rating across all users for each item, ignoring the specific ranking preferences of individual users. This makes them unsuitable for applications where understanding the relative order of items is important, such as personalized ranking.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "Explain how the Bayesian Personalized Ranking loss function operates based on its implementation in MXNet Gluon.",
+        "answer": " The Bayesian Personalized Ranking loss function in MXNet Gluon operates by first computing the expected value of the negative log likelihood for each user-item pair. This involves calculating the probability of a positive example (i.e., a pair where the user has rated the item) using a logistic regression model. Then, it computes the expected value of the negative log likelihood by averaging these probabilities across all positive examples for each user. Finally, it subtracts this expected value from 1 to obtain the loss for each user-item pair.",
+        "accuracy": 0,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Describe how hinge loss functions in recommender systems differ from standard hinge losses used in classifiers like SVMs and what their objective is.",
+        "answer": " Hinge loss functions in recommender systems are designed to handle binary classification tasks where the goal is to predict whether an item is relevant to a user. Unlike standard hinge losses used in classifiers, these hinge losses are typically used within a collaborative filtering framework. They aim to minimize the difference between predicted scores and a threshold (often 0) for each user-item pair. This ensures that the model's predictions are either very close to zero (indicating no relevance) or significantly above zero (indicating high relevance). The primary objective is to maximize the margin between relevant and irrelevant pairs while penalizing incorrect predictions.",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Explain how convolutional neural networks (CNNs) enable feature extraction in image classification tasks.",
+        "answer": " CNNs extract features by applying convolutional layers that learn to recognize patterns at different scales and locations within images. These features are then passed through fully connected layers for classification. The convolutional layers use filters (also called kernels) that slide across the input image, computing dot products between each filter and a local region of the image. This process effectively captures spatial relationships and transforms raw pixel values into meaningful features suitable for classification.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    },
+    {
+        "question": "Describe the difference between two-stage and single-stage object detection methods as discussed for visual perception.",
+        "answer": " Two-stage methods first detect candidate bounding boxes using a region proposal network (RPN), which then refine these proposals into final detections. Single-stage methods directly predict both class labels and bounding boxes without intermediate steps.",
+        "accuracy": 2,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does instance segmentation extend the capabilities of object detection for visual understanding?",
+        "answer": " Instance segmentation goes beyond just identifying objects by also providing pixel-level information about each instance. This allows it to capture detailed spatial relationships and attributes within an image, enabling more nuanced interpretations and applications such as semantic segmentation, where each pixel is classified according to its semantic meaning.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "How does self-attention enable transformer models to capture long-range dependencies more effectively than traditional RNNs?",
+        "answer": " Self-attention allows transformers to focus on specific parts of the input sequence by assigning weights to each element based on its importance. This means that even if the input sequence is very long, the model can still process it efficiently by focusing on relevant parts rather than relying on sequential processing. Traditional RNNs, on the other hand, require sequential processing and may struggle with long sequences due to vanishing gradients or computational complexity.",
+        "accuracy": 1,
+        "completeness": 1,
+        "relevance": 2
+    },
+    {
+        "question": "What is the primary purpose of LSTM gates (input, forget, output) in addressing the vanishing gradient problem?",
+        "answer": " LSTM gates help mitigate the vanishing gradient problem by allowing the network to selectively update its internal state based on the current input and previous state. This selective update ensures that information is preserved and updated efficiently, preventing gradients from becoming too small and thus avoiding the vanishing gradient problem.",
+        "accuracy": 1,
+        "completeness": 0,
+        "relevance": 2
+    },
+    {
+        "question": "Why is positional encoding necessary in self-attention mechanisms within transformers?",
+        "answer": " Positional encoding is necessary because self-attention does not inherently know the relative positions between elements. It only considers the input sequence as a whole, without any explicit notion of order. Positional encoding provides this missing information by adding a dimension to each token that represents its position in the sequence. This allows the model to capture dependencies between tokens based on their relative positions, which is crucial for tasks like natural language processing where understanding the order of words is important.",
+        "accuracy": 2,
+        "completeness": 2,
+        "relevance": 2
+    }
+]
