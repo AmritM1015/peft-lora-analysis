@@ -2,29 +2,31 @@
 
 ## Overview
 
-This study investigates parameter-efficient fine-tuning (PEFT) methods for Large Language models (LLMs), with a focus on comparing:
+This project investigates parameter-efficient fine-tuning (PEFT) methods for Large Language Models (LLMs), with a focus on comparing:
 
-- Full fine-tuning
-- LoRA (Low Rank Adaptation of Large Language Models)
+- Full Fine-Tuning
+- LoRA (Low-Rank Adaptation)
 - QLoRA (Quantized Low-Rank Adaptation)
+
+The experiments compare training behavior, GPU memory utilization, training time, and held-out response quality across multiple model sizes from the Qwen2.5 family.
 
 ## Background
 
 ### Evolution of Parameter-Efficient Fine-Tuning
 
-As Large Language models grew by several orders of magnitude, from millions to billions of parameters, full fine-tuning became computationally expensive. Memory consumption proves to be especially challenging for LLMs, due to the overhead caused by storing model parameters, gradients, optimizer states, and activations (E.g. GPT-3 175B requiring ~1.2 TB VRAM for fine-tuning as reported in the [LoRA paper](https://arxiv.org/pdf/2106.09685)). 
+As Large Language Models grew from millions to billions of parameters, full fine-tuning became increasingly computationally expensive. Memory consumption is especially challenging because training requires storage not only for model parameters, but also gradients, optimizer states, and intermediate activations. For example, the [LoRA paper](https://arxiv.org/pdf/2106.09685) estimates that fine-tuning GPT-3 175B with Adam requires approximately 1.2 TB of VRAM.
 
-Early Parameter Efficient Fine-Tuning (PEFT) methods attempted to reduce the computational and memory requirements while maintaining competitive performance, including:
+Parameter-Efficient Fine-Tuning (PEFT) methods attempt to reduce these computational and memory requirements while maintaining competitive model performance. Earlier approaches include:
 
 - Adapters
 - Prefix Tuning
 - Prompt Tuning
 
-While these approaches substantially reduced the number of trainable parameters, they introduced different trade-offs in terms of architecture changes, inference overhead, or adaptation capacity. LoRA addressed many of these limitations by representing weight updates using low-rank matrices.
+While these approaches substantially reduce the number of trainable parameters, they introduce different trade-offs involving architectural changes, inference overhead, optimization, or adaptation capacity.
 
-LoRA later introduced low-rank weight adaptation, becoming one of the most widely adopted PEFT methods due to its strong balance between efficiency and performance.
+LoRA addresses this problem by freezing the pretrained model parameters and representing the learned weight update using trainable low-rank matrices. This substantially reduces the number of parameters that must be optimized during fine-tuning.
 
-QLoRA further extended LoRA by quantizing the frozen pretrained weights from 16 bit full precision (FP-16) to 4-bit NormalFloat (NF4) precision, while training only the low-rank adapter matrices.
+QLoRA extends LoRA by additionally quantizing the frozen pretrained model weights to 4-bit NormalFloat (NF4) precision while training the low-rank adapters. This further reduces the memory required to adapt larger models.
 
 ---
 
@@ -41,11 +43,13 @@ DS677_PROJECT/
 │   └── evaluate_test.ipynb
 │
 ├── training/
-│   ├── outputs/                # Saved model checkpoints and training logs
+│   ├── outputs/                # Original experimental outputs
+│   ├── outputs_v2/             # Revised experimental outputs
 │   │   ├── param_0.5B/
-│   │   └── param_1.5B/
+│   │   ├── param_1.5B/
+│   │   └── param_3B/
 │   ├── training_experiments.ipynb
-│   └── lm_studio_qlora_logs.txt
+│   └── training_analytics.ipynb
 │
 ├── README.md
 ├── requirements.txt
@@ -56,147 +60,216 @@ DS677_PROJECT/
 
 ## Experimental Evaluation
 
-### Base Model
+### Base Models
 
-All fine-tuning experiments use models from the Qwen2.5 family. Keeping the
-underlying model architecture consistent allows differences in training behavior,
-resource utilization, and model performance to be attributed more directly to the
-fine-tuning method rather than differences between model families.
+All fine-tuning experiments use models from the Qwen2.5 family. Keeping the underlying model family consistent allows differences in training behavior, resource utilization, and held-out performance to be attributed more directly to model scale and fine-tuning method.
 
-Experiments were designed across three parameter scales:
+Experiments were conducted across three parameter scales:
 
 - Qwen2.5-0.5B
 - Qwen2.5-1.5B
 - Qwen2.5-3B
 
-The 0.5B and 1.5B models were successfully used for training experiments.
-Experiments with the 3B model were attempted but could not be completed within
-the available hardware constraints.
+The revised experiments were conducted on an NVIDIA RTX 5070 Ti with 16 GB of VRAM.
 
-### Compared Fine-Tuning Methods
+The methods evaluated at each scale were:
 
-For each feasible parameter scale, the following approaches were compared:
+| Model Size | Full FT | LoRA | QLoRA |
+|------------|---------|------|-------|
+|    0.5B    |    ✓    | ✓   | ✓     |
+|    1.5B    |    —    | ✓    | ✓    |
+|     3B     |    —    | —    | ✓     |
 
-- Full Fine-Tuning
-- LoRA
-- QLoRA
+The smaller 0.5B model permits a direct comparison between Full Fine-Tuning, LoRA, and QLoRA. Larger parameter scales focus on parameter-efficient methods because of their substantially lower memory requirements.
 
-### Evaluation Metrics
+### Fine-Tuning Configuration
 
-The fine-tuning approaches were compared across four primary dimensions:
+All revised experiments were trained for one epoch with a batch size of 1 and gradient accumulation over 4 steps.
+
+For the 0.5B experiments:
+
+- Full Fine-Tuning learning rate: `5e-5`
+- LoRA learning rate: `1e-4`
+- QLoRA learning rate: `1e-4`
+
+For the 1.5B experiments:
+
+- LoRA learning rate: `1e-4`
+- QLoRA learning rate: `1e-4`
+
+For the 3B QLoRA experiment:
+
+- QLoRA learning rate: `5e-4`
+
+LoRA and QLoRA use rank `r = 8`, scaling parameter `alpha = 8`, and apply low-rank adaptation to the attention `q_proj` and `v_proj` modules.
+
+QLoRA uses 4-bit NF4 quantization with double quantization and bfloat16 computation.
+
+---
+
+## Evaluation Metrics
+
+The fine-tuning approaches are compared across four primary dimensions:
 
 - Training and validation loss
 - Training time
 - Peak GPU memory utilization
-- Held-out model performance
+- Held-out response quality
 
-Together, these metrics evaluate both model behavior and the computational
-trade-offs associated with each fine-tuning approach.
+Together, these metrics evaluate both model behavior and the computational trade-offs associated with each fine-tuning approach.
 
-### Model Performance Evaluation — RAG-Based Framework
+### RAG-Based Held-Out Evaluation
 
-Held-out model responses were evaluated using a Retrieval-Augmented Generation
-(RAG) framework. The evaluator retrieves relevant course material to provide
-reference context before judging the generated response.
+Model responses are evaluated across 60 conceptual deep-learning questions using a Retrieval-Augmented Generation (RAG) framework. For each held-out question, the evaluator receives:
 
-The LLM used as the evaluator was:
+1. The question
+2. The fine-tuned model's generated answer
+3. A reference answer
+4. Relevant textbook context retrieved by the RAG system
+
+The LLM used as the evaluator is:
 
 - `deepseek/deepseek-r1-0528-qwen3-8b`
 
-For the final quantitative evaluation, responses were classified as either
-Correct or Incorrect. This binary classification provides a consistent metric
-across Full Fine-Tuning, LoRA, and QLoRA.
+Each generated response is independently scored across three dimensions:
 
-The binary metric does not capture degrees of correctness. Qualitative inspection
-was therefore also used to examine cases in which a response contained relevant
-or partially correct concepts but was classified as incorrect.
+|   Dimension  | Range |                             Description                          |
+|--------------|-------|------------------------------------------------------------------|
+| Accuracy     | 0–2   | Conceptual and mathematical correctness                          |
+| Completeness | 0–2   | Coverage of the important concepts needed to answer the question |
+| Relevance    | 0–2   | How directly the response addresses the question                 |
 
+The three dimensions are summed to produce an overall answer-quality score ranging from 0 to 6.
+
+For visualization, each metric is normalized to a percentage of its maximum possible score.
 
 ---
 
 ## Results
 
-The experiments demonstrate different trade-offs between optimization behavior,
-computational efficiency, and held-out performance across the three fine-tuning
-approaches.
+### Training and Validation Loss
 
-For the 0.5B model, training produced the following metrics:
+The revised experiments produced the following final validation losses:
 
-| Method  | Training time | Peak GPU memory |
-| ------- | ------------: | --------------: |
-| Full FT |      **6:52** |     **4.49 GB** |
-| LoRA    |      **5:14** |     **1.51 GB** |
-| QLoRA   |     **12:53** |     **1.33 GB** |
+| Model Size | Method  | Final Validation Loss |
+|-----------:|---------|----------------------:|
+|    0.5B    | Full FT |         2.241         |
+|    0.5B    | LoRA    |         2.369         |
+|    0.5B    | QLoRA   |         2.595         |
+|    1.5B    | LoRA    |         2.108         |
+|    1.5B    | QLoRA   |         2.200         |
+|     3B     | QLoRA   |         1.842         |
 
-Held-out evaluation produced the following binary accuracy:
+For the 0.5B model, Full Fine-Tuning achieved the lowest validation loss, followed by LoRA and QLoRA.
 
-| Method  | Correct | Incorrect | Accuracy |
-|---------|---------|-----------|----------|
-| Full FT | 0/60    |   60/60   |   0.00%  |
-| LoRA    | 20/60   |   40/60   |   33.33% |
-| QLoRA   | 17/60   |   43/60   |   28.33% |
+Across the QLoRA experiments, validation loss decreased as model size increased from 0.5B to 1.5B to 3B.
 
+### Training Time
 
-LoRA achieved the highest measured held-out accuracy under the binary evaluation
-metric, followed closely by QLoRA. Full fine-tuning performed substantially worse
-on the held-out questions despite its training and validation behavior.
+Measured training times were:
 
-Qualitative inspection revealed an additional distinction not represented by the
-binary metric. Many QLoRA responses remained relevant to the question and
-demonstrated partial conceptual understanding even when classified as incorrect.
-In contrast, failures from the fully fine-tuned model were frequently unrelated
-to the question. Therefore, binary accuracy should be interpreted as a strict
-correctness measure rather than a complete characterization of response quality.
+| Model Size | Method  | Training Time |
+|-----------:|---------|--------------:|
+|    0.5B    | Full FT |     0:53      |
+|    0.5B    | LoRA    |     0:33      |
+|    0.5B    | QLoRA   |     1:14      |
+|    1.5B    | LoRA    |     0:38      |
+|    1.5B    | QLoRA   |     1:25      |
+|     3B     | QLoRA   |     1:51      |
 
+At both 0.5B and 1.5B, LoRA trained faster than QLoRA. Although QLoRA reduces memory consumption through quantization, this does not necessarily translate into faster training because quantized weights introduce additional computational overhead.
+
+### Peak GPU Memory
+
+Measured peak GPU memory utilization was:
+
+| Model Size | Method  | Peak GPU Memory |
+|-----------:|---------|----------------:|
+| 0.5B       | Full FT |     5.48 GB     |
+| 0.5B       | LoRA    |     2.54 GB     |
+| 0.5B       | QLoRA   |     2.34 GB     |
+| 1.5B       | LoRA    |     4.76 GB     |
+| 1.5B       | QLoRA   |     3.38 GB     |
+| 3B         | QLoRA   |     5.01 GB     |
+
+At 0.5B, both LoRA and QLoRA substantially reduced peak GPU memory relative to Full Fine-Tuning.
+
+QLoRA also used less peak GPU memory than LoRA at both parameter scales where the two methods were directly compared.
+
+The reduced memory requirement allowed QLoRA to be extended to the 3B model while remaining within the available GPU memory.
+
+### Held-Out Response Evaluation
+
+Normalized held-out evaluation scores were:
+
+| Model Size | Method  | Accuracy | Completeness | Relevance | Overall Quality |
+|-----------:|---------|---------:|-------------:|----------:|----------------:|
+|    0.5B    | Full FT |   37.0%  |    41.7%     |   91.7%   |      56.8%      |
+|    0.5B    |  LoRA   |   43.5%  |    38.0%     |   96.3%   |      59.3%      |
+|    0.5B    |  QLoRA  |   43.5%  |    40.7%     |   94.4%   |      59.6%      |
+|    1.5B    |  LoRA   |   58.3%  |    46.3%     |   97.2%   |      67.3%      |
+|    1.5B    |  QLoRA  |   65.7%  |    45.4%     |   96.3%   |      69.1%      |
+|     3B     |  QLoRA  |   70.4%  |    48.1%     |   100.0%  |      72.8%      |
+
+The corrected 0.5B experiment produces a substantially different comparison from the original experimental run. Full Fine-Tuning, LoRA, and QLoRA achieve relatively similar overall held-out quality, with LoRA and QLoRA providing slightly higher measured overall quality while requiring substantially less GPU memory.
+
+The results therefore support viewing LoRA and QLoRA primarily as methods capable of achieving comparable adaptation quality with much lower memory requirements, rather than as methods that inherently outperform Full Fine-Tuning.
+
+The QLoRA experiments also show a consistent increase in held-out performance with model scale. Overall normalized quality increased from approximately 59.6% at 0.5B to 69.1% at 1.5B and 72.8% at 3B. Accuracy similarly increased from approximately 43.5% to 65.7% and 70.4%.
+
+These results suggest that increased underlying model capacity substantially improves the quality of the generated conceptual answers under the experimental configuration used here.
+
+---
+
+## Key Observations
+
+The revised experiments demonstrate several trade-offs between the fine-tuning methods:
+
+- **LoRA substantially reduces memory requirements compared with Full Fine-Tuning.**
+- **QLoRA provides an additional reduction in memory usage compared with LoRA** at the same model scale.
+- **QLoRA is not necessarily faster than LoRA.** The memory savings from 4-bit quantization come with additional quantization/dequantization overhead during computation.
+- **Full Fine-Tuning, LoRA, and QLoRA produced comparable overall held-out quality at 0.5B** after correcting the Full Fine-Tuning training configuration.
+- **Held-out performance increased with model size.** QLoRA produced progressively higher accuracy and overall quality at 0.5B, 1.5B, and 3B.
+- **Parameter-efficient methods enabled experiments at larger model scales** without requiring the memory needed for Full Fine-Tuning.
+
+---
 
 ## Limitations and Potential Extensions
 
+### Evaluation Dataset Size
+
+The held-out evaluation set is relatively small. Consequently, modest differences between fine-tuning methods should not be interpreted as strong evidence that one method universally outperforms another.
+
+A larger evaluation dataset would provide a more reliable estimate of differences between methods.
+
+### LLM-Based Evaluation
+
+The evaluation framework relies on an LLM judge rather than human annotation. Although the evaluator is provided with both a reference answer and retrieved textbook context, LLM-based judgments may still contain inconsistencies or biases.
+
+Future evaluation could combine the automated RAG-based evaluator with manual review or multiple independent evaluators.
+
 ### Evaluation Granularity
 
-The final held-out evaluation used a binary Correct/Incorrect classification.
-While this provides a consistent quantitative metric across all fine-tuning
-methods, it does not distinguish partially correct responses from fundamentally
-incorrect or unrelated responses.
+Accuracy, completeness, and relevance provide more information than a binary Correct/Incorrect classification, but each dimension remains an ordinal 0–2 judgment.
 
-A more comprehensive evaluation could use a three-level rubric:
+Future work could investigate alternative evaluation procedures, including more granular scoring rubrics or task-specific metrics.
 
-- Correct
-- Partially Correct
-- Incorrect
+### Incomplete Method × Model-Size Matrix
 
-A hybrid evaluation procedure could combine the RAG-based LLM evaluator with
-manual review of borderline responses. This would preserve automated evaluation
-at scale while allowing partial conceptual understanding and evaluator uncertainty
-to be analyzed separately.
+Not every fine-tuning method was evaluated at every parameter scale. Full Fine-Tuning was evaluated at 0.5B, LoRA at 0.5B and 1.5B, and QLoRA at all three model sizes.
 
-### Parameter Scaling
+Consequently, the 3B results demonstrate QLoRA scaling behavior but do not provide a direct 3B comparison against Full Fine-Tuning or LoRA.
 
-Experiments were designed for Qwen2.5 models at 0.5B, 1.5B, and 3B parameters.
-The 3B experiments could not be completed within the available computational
-resources. Extending the experiments to larger parameter scales would provide
-additional evidence about how the relative memory and training-time advantages
-of LoRA and QLoRA change as model size increases.
+### Hyperparameter Sensitivity
 
-Additional parameter scales would also help determine whether differences observed
-at 0.5B and 1.5B persist as the underlying model capacity increases.
+The methods do not necessarily share the same optimal hyperparameters. Learning rate, LoRA rank, LoRA scaling, target modules, quantization configuration, and training duration may all affect the observed results.
 
-### Training Duration and Hyperparameters
-
-Further experiments could investigate whether the observed behavior changes under
-longer training schedules and systematic hyperparameter tuning. In particular,
-LoRA rank, LoRA scaling, learning rate, quantization configuration, and number of
-training epochs could be varied independently.
-
-This would help separate limitations of a particular training configuration from
-differences inherent to the fine-tuning methods themselves.
+Further experiments could perform systematic hyperparameter searches for each fine-tuning method before comparing their final performance.
 
 ### Additional PEFT Methods
 
-The comparison could also be extended to other parameter-efficient adaptation
-methods, including:
+The comparison could also be extended to other parameter-efficient adaptation methods, including:
 
 - AdaLoRA
 - DoRA
 - IA3
-
-
