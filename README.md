@@ -162,6 +162,8 @@ The revised experiments produced the following final validation losses:
 
 For the 0.5B model, Full Fine-Tuning achieved the lowest validation loss, followed by LoRA and QLoRA.
 
+However, as shown by the held-out evaluation, this lower validation loss did not translate into substantially higher response quality compared with LoRA and QLoRA.
+
 Across the QLoRA experiments, validation loss decreased as model size increased from 0.5B to 1.5B to 3B.
 
 ### Training Time
@@ -211,9 +213,7 @@ Normalized held-out evaluation scores were:
 |    1.5B    |  QLoRA  |   65.7%  |    45.4%     |   96.3%   |      69.1%      |
 |     3B     |  QLoRA  |   70.4%  |    48.1%     |   100.0%  |      72.8%      |
 
-The corrected 0.5B experiment produces a substantially different comparison from the original experimental run. Full Fine-Tuning, LoRA, and QLoRA achieve relatively similar overall held-out quality, with LoRA and QLoRA providing slightly higher measured overall quality while requiring substantially less GPU memory.
-
-The results therefore support viewing LoRA and QLoRA primarily as methods capable of achieving comparable adaptation quality with much lower memory requirements, rather than as methods that inherently outperform Full Fine-Tuning.
+The corrected 0.5B experiment produces a substantially different comparison from the original experimental run. Full Fine-Tuning, LoRA, and QLoRA achieve relatively similar overall held-out quality, with LoRA and QLoRA providing slightly higher measured overall quality while requiring substantially less GPU memory. Overall, the PEFT methods that were used preserved comparable task performance while achieving substantially better resource efficiency.
 
 The QLoRA experiments also show a consistent increase in held-out performance with model scale. Overall normalized quality increased from approximately 59.6% at 0.5B to 69.1% at 1.5B and 72.8% at 3B. Accuracy similarly increased from approximately 43.5% to 65.7% and 70.4%.
 
