@@ -10,6 +10,12 @@ This project investigates parameter-efficient fine-tuning (PEFT) methods for Lar
 
 The experiments compare training behavior, GPU memory utilization, training time, and held-out response quality across multiple model sizes from the Qwen2.5 family.
 
+<p align="center">
+  <img src="figures/heldout_evaluation.png"
+       alt="Held-out response quality across fine-tuning methods and model scales"
+       width="850">
+</p>
+
 ## Background
 
 ### Evolution of Parameter-Efficient Fine-Tuning
@@ -33,7 +39,7 @@ QLoRA extends LoRA by additionally quantizing the frozen pretrained model weight
 ## Repository Structure
 
 ```text
-DS677_PROJECT/
+peft-lora-analysis/
 ├── evaluation/
 │   ├── ingestion/              # Textbook ingestion, embeddings, and vector store
 │   ├── llm_client.py           # Local LLM interface
@@ -41,6 +47,11 @@ DS677_PROJECT/
 │   ├── retrieval.py            # RAG retrieval pipeline
 │   ├── generate_qa_dataset.ipynb
 │   └── evaluate_test.ipynb
+├── figures/
+│   ├── heldout_evaluation.png
+│   ├── peak_gpu_memory.png
+│   ├── training_dynamics.png
+│   └── training_time.png
 │
 ├── training/
 │   ├── outputs/                # Original experimental outputs
@@ -160,6 +171,12 @@ The revised experiments produced the following final validation losses:
 |    1.5B    | QLoRA   |         2.200         |
 |     3B     | QLoRA   |         1.842         |
 
+<p align="center">
+  <img src="figures/training_dynamics.png"
+       alt="Training dynamics across fine-tuning methods"
+       width="850">
+</p>
+
 For the 0.5B model, Full Fine-Tuning achieved the lowest validation loss, followed by LoRA and QLoRA.
 
 However, as shown by the held-out evaluation, this lower validation loss did not translate into substantially higher response quality compared with LoRA and QLoRA.
@@ -179,6 +196,12 @@ Measured training times were:
 |    1.5B    | QLoRA   |     1:25      |
 |     3B     | QLoRA   |     1:51      |
 
+<p align="center">
+  <img src="figures/training_time.png"
+       alt="Training time across fine-tuning methods"
+       width="750">
+</p>
+
 At both 0.5B and 1.5B, LoRA trained faster than QLoRA. Although QLoRA reduces memory consumption through quantization, this does not necessarily translate into faster training because quantized weights introduce additional computational overhead.
 
 ### Peak GPU Memory
@@ -193,6 +216,12 @@ Measured peak GPU memory utilization was:
 | 1.5B       | LoRA    |     4.76 GB     |
 | 1.5B       | QLoRA   |     3.38 GB     |
 | 3B         | QLoRA   |     5.01 GB     |
+
+<p align="center">
+  <img src="figures/peak_gpu_memory.png"
+       alt="Peak GPU memory utilization across fine-tuning methods"
+       width="750">
+</p>
 
 At 0.5B, both LoRA and QLoRA substantially reduced peak GPU memory relative to Full Fine-Tuning.
 
